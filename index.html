@@ -1,0 +1,2227 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1B2A4E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="名古屋の旅">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>名古屋の旅 ─ タイキ & ちゃあちゃん</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg-main: #F8F5EF;
+  --bg-card: #FFFFFF;
+  --bg-soft: #FAF7F0;
+  --navy: #1B2A4E;
+  --navy-light: #2C3E6B;
+  --gold: #C9A961;
+  --gold-light: #E5D9B6;
+  --gold-deep: #A8893E;
+  --text-main: #1B2A4E;
+  --text-sub: #4A4A4A;
+  --text-mute: #8A8A8A;
+  --line: #E8E2D4;
+  --shadow-sm: 0 2px 8px rgba(27, 42, 78, 0.06);
+  --shadow-md: 0 4px 20px rgba(27, 42, 78, 0.08);
+  --shadow-lg: 0 12px 40px rgba(27, 42, 78, 0.12);
+  --radius: 4px;
+  --serif: 'Shippori Mincho', 'Hiragino Mincho ProN', '游明朝', YuMincho, serif;
+  --sans: 'Noto Sans JP', 'Hiragino Sans', 'ヒラギノ角ゴ ProN', sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--sans);
+  background: var(--bg-main);
+  color: var(--text-main);
+  line-height: 1.7;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+
+/* ============================================
+   Container
+============================================ */
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+  background: var(--bg-main);
+  position: relative;
+  overflow: hidden;
+}
+
+/* ============================================
+   Hero (華やかな伝統柄)
+============================================ */
+.hero {
+  position: relative;
+  height: 92vh;
+  min-height: 600px;
+  background: linear-gradient(135deg, #1B2A4E 0%, #2C3E6B 50%, #1B2A4E 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* 七宝・青海波・麻の葉柄を重ねた伝統柄背景 */
+.hero-pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.18;
+  background-image: 
+    radial-gradient(circle at 25% 25%, transparent 18px, var(--gold) 18px, var(--gold) 19px, transparent 20px),
+    radial-gradient(circle at 75% 25%, transparent 18px, var(--gold) 18px, var(--gold) 19px, transparent 20px),
+    radial-gradient(circle at 25% 75%, transparent 18px, var(--gold) 18px, var(--gold) 19px, transparent 20px),
+    radial-gradient(circle at 75% 75%, transparent 18px, var(--gold) 18px, var(--gold) 19px, transparent 20px);
+  background-size: 80px 80px;
+  animation: patternShift 60s linear infinite;
+}
+
+.hero-pattern-2 {
+  position: absolute;
+  inset: 0;
+  opacity: 0.08;
+  background-image: 
+    repeating-linear-gradient(60deg, transparent 0 30px, rgba(201, 169, 97, 0.4) 30px 31px),
+    repeating-linear-gradient(-60deg, transparent 0 30px, rgba(201, 169, 97, 0.4) 30px 31px),
+    repeating-linear-gradient(0deg, transparent 0 30px, rgba(201, 169, 97, 0.4) 30px 31px);
+}
+
+@keyframes patternShift {
+  from { background-position: 0 0; }
+  to { background-position: 80px 80px; }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 0 24px;
+  color: #fff;
+  animation: fadeInUp 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-mark {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 32px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.hero-mark::before, .hero-mark::after {
+  content: '';
+  position: absolute;
+  background: var(--gold);
+}
+.hero-mark::before {
+  width: 60px; height: 1px; top: 50%; left: 10px;
+}
+.hero-mark::after {
+  width: 1px; height: 60px; top: 10px; left: 50%;
+}
+
+.hero-mark-inner {
+  font-family: var(--serif);
+  font-size: 28px;
+  color: var(--gold);
+  font-weight: 600;
+  z-index: 1;
+  letter-spacing: 0.1em;
+}
+
+.hero-eyebrow {
+  font-family: var(--serif);
+  font-size: 12px;
+  color: var(--gold);
+  letter-spacing: 0.6em;
+  margin-bottom: 24px;
+  text-transform: uppercase;
+}
+
+.hero-title {
+  font-family: var(--serif);
+  font-size: clamp(38px, 9vw, 56px);
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 16px;
+  color: #fff;
+  letter-spacing: 0.05em;
+}
+
+.hero-title .accent {
+  color: var(--gold);
+  display: block;
+  font-size: 0.55em;
+  letter-spacing: 0.4em;
+  margin-top: 12px;
+  font-weight: 500;
+}
+
+.hero-subtitle {
+  font-family: var(--serif);
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.85);
+  letter-spacing: 0.2em;
+  margin: 36px 0 24px;
+}
+
+.hero-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 28px;
+  border: 1px solid var(--gold);
+  font-family: var(--serif);
+  font-size: 14px;
+  letter-spacing: 0.15em;
+  color: var(--gold-light);
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.hero-date strong {
+  color: #fff;
+  font-weight: 500;
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  font-family: var(--serif);
+  z-index: 2;
+  animation: bounce 2.4s ease-in-out infinite;
+}
+
+.hero-scroll::after {
+  content: '';
+  display: block;
+  width: 1px;
+  height: 30px;
+  background: var(--gold);
+  margin: 8px auto 0;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); opacity: 0.5; }
+  50% { transform: translateX(-50%) translateY(8px); opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================
+   Countdown
+============================================ */
+.countdown {
+  background: linear-gradient(180deg, var(--navy) 0%, #15203D 100%);
+  padding: 48px 24px;
+  text-align: center;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+.countdown::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: 
+    repeating-linear-gradient(45deg, transparent 0 20px, rgba(201, 169, 97, 0.05) 20px 21px);
+  pointer-events: none;
+}
+
+.countdown-label {
+  font-family: var(--serif);
+  font-size: 12px;
+  color: var(--gold);
+  letter-spacing: 0.4em;
+  margin-bottom: 16px;
+  position: relative;
+}
+
+.countdown-number {
+  font-family: var(--serif);
+  font-size: 72px;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1;
+  position: relative;
+  display: inline-block;
+}
+
+.countdown-unit {
+  font-family: var(--serif);
+  font-size: 18px;
+  color: #fff;
+  margin-left: 8px;
+  letter-spacing: 0.2em;
+}
+
+.countdown-sub {
+  font-family: var(--serif);
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.6);
+  margin-top: 16px;
+  letter-spacing: 0.15em;
+  position: relative;
+}
+
+/* ============================================
+   Section common
+============================================ */
+.section {
+  padding: 80px 24px;
+  position: relative;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.section-icon {
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+
+.section-eyebrow {
+  font-family: var(--serif);
+  font-size: 11px;
+  color: var(--gold-deep);
+  letter-spacing: 0.5em;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+.section-title {
+  font-family: var(--serif);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--navy);
+  letter-spacing: 0.1em;
+  position: relative;
+  display: inline-block;
+  padding: 0 32px;
+}
+
+.section-title::before, .section-title::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 24px;
+  height: 1px;
+  background: var(--gold);
+}
+.section-title::before { left: 0; }
+.section-title::after { right: 0; }
+
+.section-desc {
+  font-family: var(--serif);
+  font-size: 13px;
+  color: var(--text-sub);
+  margin-top: 12px;
+  letter-spacing: 0.1em;
+}
+
+/* ============================================
+   Members
+============================================ */
+.members {
+  background: var(--bg-card);
+}
+
+.members-grid {
+  display: flex;
+  justify-content: center;
+  gap: 48px;
+  flex-wrap: wrap;
+}
+
+.member-card {
+  text-align: center;
+  width: 140px;
+}
+
+.member-avatar {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  margin: 0 auto 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--serif);
+  font-size: 40px;
+  color: var(--navy);
+  font-weight: 700;
+  border: 2px solid var(--gold);
+  position: relative;
+  box-shadow: var(--shadow-md);
+  transition: transform 0.4s ease;
+}
+
+.member-card:hover .member-avatar {
+  transform: translateY(-4px) rotate(3deg);
+}
+
+.member-avatar::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 1px solid var(--gold-light);
+}
+
+.member-name {
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--navy);
+  letter-spacing: 0.15em;
+}
+
+/* ============================================
+   Schedule
+============================================ */
+.schedule {
+  background: var(--bg-soft);
+}
+
+.day-block {
+  margin-bottom: 32px;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  position: relative;
+  overflow: hidden;
+}
+
+.day-block::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--gold);
+}
+
+.day-header {
+  padding: 24px 28px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(90deg, rgba(201, 169, 97, 0.08), transparent);
+}
+
+.day-num {
+  font-family: var(--serif);
+  font-size: 11px;
+  color: var(--gold-deep);
+  letter-spacing: 0.4em;
+  font-weight: 600;
+}
+
+.day-date {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--navy);
+  margin-top: 4px;
+  letter-spacing: 0.05em;
+}
+
+.day-theme {
+  font-family: var(--serif);
+  font-size: 13px;
+  color: var(--text-sub);
+  margin-top: 6px;
+  letter-spacing: 0.1em;
+}
+
+.schedule-list {
+  list-style: none;
+}
+
+.schedule-item {
+  border-bottom: 1px solid var(--line);
+  transition: background 0.3s ease;
+}
+
+.schedule-item:last-child { border-bottom: none; }
+
+.schedule-row {
+  display: flex;
+  align-items: flex-start;
+  padding: 20px 28px;
+  gap: 20px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.schedule-row:hover {
+  background: rgba(201, 169, 97, 0.04);
+}
+
+.schedule-time {
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--gold-deep);
+  min-width: 56px;
+  letter-spacing: 0.05em;
+  padding-top: 2px;
+}
+
+.schedule-body {
+  flex: 1;
+}
+
+.schedule-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.schedule-title {
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--navy);
+  letter-spacing: 0.05em;
+  line-height: 1.4;
+}
+
+.schedule-meta {
+  font-size: 12px;
+  color: var(--text-mute);
+  margin-top: 4px;
+  letter-spacing: 0.05em;
+}
+
+.detail-toggle {
+  font-family: var(--serif);
+  font-size: 11px;
+  color: var(--gold-deep);
+  letter-spacing: 0.2em;
+  white-space: nowrap;
+  border: 1px solid var(--gold);
+  padding: 4px 10px;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.detail-toggle::after {
+  content: ' ▾';
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.schedule-item.open .detail-toggle::after {
+  transform: rotate(180deg);
+}
+
+.schedule-item.open .detail-toggle {
+  background: var(--navy);
+  color: var(--gold-light);
+  border-color: var(--navy);
+}
+
+.detail-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s ease;
+}
+
+.schedule-item.open .detail-content {
+  max-height: 1200px;
+}
+
+.detail-inner {
+  padding: 0 28px 24px 104px;
+}
+
+@media (max-width: 480px) {
+  .detail-inner { padding: 0 24px 24px 24px; }
+}
+
+.detail-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  margin-bottom: 16px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.detail-text {
+  font-size: 14px;
+  color: var(--text-sub);
+  line-height: 1.9;
+  margin-bottom: 16px;
+}
+
+.detail-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.detail-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  font-family: var(--serif);
+  font-size: 12px;
+  color: var(--navy);
+  text-decoration: none;
+  letter-spacing: 0.1em;
+  transition: all 0.3s ease;
+}
+
+.detail-link:hover {
+  background: var(--navy);
+  color: var(--gold-light);
+  border-color: var(--navy);
+}
+
+/* ============================================
+   Train Card (新幹線詳細)
+============================================ */
+.train-card {
+  background: linear-gradient(135deg, #fff 0%, #FAF7F0 100%);
+  border: 1px solid var(--gold-light);
+  padding: 20px;
+  margin-top: 12px;
+  position: relative;
+}
+
+.train-card::before {
+  content: '🚄';
+  position: absolute;
+  top: -14px;
+  left: 16px;
+  background: var(--bg-card);
+  padding: 0 8px;
+  font-size: 16px;
+}
+
+.train-row {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px dashed var(--line);
+  font-size: 13px;
+}
+
+.train-row:last-child { border-bottom: none; }
+
+.train-label {
+  font-family: var(--serif);
+  color: var(--gold-deep);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.train-value {
+  color: var(--text-main);
+  font-weight: 500;
+}
+
+/* ============================================
+   Destinations
+============================================ */
+.destinations {
+  background: var(--bg-soft);
+}
+
+.dest-card {
+  background: var(--bg-card);
+  margin-bottom: 24px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.dest-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.dest-image {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+}
+
+.dest-body {
+  padding: 24px 28px;
+}
+
+.dest-day {
+  font-family: var(--serif);
+  font-size: 11px;
+  color: var(--gold-deep);
+  letter-spacing: 0.4em;
+  margin-bottom: 8px;
+}
+
+.dest-title {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 8px;
+  letter-spacing: 0.05em;
+}
+
+.dest-tagline {
+  font-family: var(--serif);
+  font-size: 13px;
+  color: var(--text-sub);
+  margin-bottom: 16px;
+  font-style: italic;
+}
+
+.btn-detail {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  justify-content: center;
+  padding: 12px 20px;
+  background: transparent;
+  border: 1px solid var(--navy);
+  color: var(--navy);
+  font-family: var(--serif);
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-detail:hover {
+  background: var(--navy);
+  color: var(--gold-light);
+}
+
+.btn-detail::after {
+  content: '▾';
+  transition: transform 0.3s ease;
+}
+
+.dest-card.open .btn-detail::after {
+  transform: rotate(180deg);
+}
+
+.dest-card.open .btn-detail {
+  background: var(--navy);
+  color: var(--gold-light);
+}
+
+.dest-detail {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s ease;
+}
+
+.dest-card.open .dest-detail {
+  max-height: 1500px;
+}
+
+.dest-detail-inner {
+  padding: 24px 28px 28px;
+  border-top: 1px solid var(--line);
+  background: var(--bg-soft);
+  margin-top: 16px;
+}
+
+.dest-info-list {
+  list-style: none;
+  margin-bottom: 16px;
+}
+
+.dest-info-list li {
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--line);
+  font-size: 13px;
+  display: grid;
+  grid-template-columns: 70px 1fr;
+  gap: 12px;
+  color: var(--text-sub);
+}
+
+.dest-info-list li strong {
+  font-family: var(--serif);
+  color: var(--gold-deep);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.dest-text {
+  font-size: 13px;
+  color: var(--text-sub);
+  line-height: 1.9;
+  margin-bottom: 16px;
+}
+
+/* ============================================
+   Lunch Cards
+============================================ */
+.lunch-grid {
+  display: grid;
+  gap: 20px;
+}
+
+.lunch-card {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+
+.lunch-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.lunch-image {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.lunch-body {
+  padding: 20px 24px;
+}
+
+.lunch-day {
+  font-family: var(--serif);
+  font-size: 11px;
+  color: var(--gold-deep);
+  letter-spacing: 0.3em;
+}
+
+.lunch-name {
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--navy);
+  margin: 6px 0 4px;
+  letter-spacing: 0.05em;
+}
+
+.lunch-genre {
+  font-family: var(--serif);
+  font-size: 13px;
+  color: var(--text-sub);
+  margin-bottom: 14px;
+}
+
+.lunch-detail-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s ease;
+}
+
+.lunch-card.open .lunch-detail-content {
+  max-height: 600px;
+}
+
+.lunch-detail-inner {
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  margin-top: 16px;
+}
+
+/* ============================================
+   Hotel
+============================================ */
+.hotel-card {
+  background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-soft) 100%);
+  border: 1px solid var(--gold-light);
+  padding: 32px 28px;
+  text-align: center;
+  position: relative;
+}
+
+.hotel-card::before, .hotel-card::after {
+  content: '';
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--gold);
+}
+.hotel-card::before { top: 12px; left: 12px; border-right: none; border-bottom: none; }
+.hotel-card::after { bottom: 12px; right: 12px; border-left: none; border-top: none; }
+
+.hotel-icon {
+  font-size: 32px;
+  margin-bottom: 16px;
+}
+
+.hotel-name {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 8px;
+  letter-spacing: 0.1em;
+}
+
+.hotel-sub {
+  font-family: var(--serif);
+  font-size: 13px;
+  color: var(--text-sub);
+  margin-bottom: 20px;
+  letter-spacing: 0.1em;
+}
+
+.hotel-meta {
+  display: inline-block;
+  padding: 8px 20px;
+  background: rgba(27, 42, 78, 0.05);
+  font-family: var(--serif);
+  font-size: 12px;
+  color: var(--navy);
+  letter-spacing: 0.15em;
+}
+
+/* ============================================
+   Rentacar
+============================================ */
+.rentacar-card {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  padding: 24px 28px;
+}
+
+.rentacar-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+
+.rentacar-header-icon {
+  font-size: 28px;
+}
+
+.rentacar-name {
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--navy);
+  letter-spacing: 0.05em;
+}
+
+.rentacar-num {
+  font-family: var(--serif);
+  font-size: 11px;
+  color: var(--gold-deep);
+  letter-spacing: 0.2em;
+  margin-top: 2px;
+}
+
+.rentacar-row {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  gap: 12px;
+  padding: 10px 0;
+  font-size: 13px;
+  align-items: center;
+}
+
+.rentacar-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  font-family: var(--serif);
+  font-size: 10px;
+  color: #fff;
+  letter-spacing: 0.1em;
+  text-align: center;
+  font-weight: 600;
+}
+
+.rentacar-badge.go { background: #C73838; }
+.rentacar-badge.back { background: var(--navy); }
+
+.rentacar-row span:not(.rentacar-badge) {
+  color: var(--text-main);
+}
+
+.rentacar-row strong {
+  font-family: var(--serif);
+  color: var(--navy);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+/* ============================================
+   Checklist
+============================================ */
+.checklist {
+  background: var(--bg-card);
+}
+
+.check-progress {
+  background: var(--bg-soft);
+  height: 6px;
+  border: 1px solid var(--line);
+  margin-bottom: 24px;
+  overflow: hidden;
+  position: relative;
+}
+
+.check-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold-deep), var(--gold));
+  width: 0%;
+  transition: width 0.5s ease;
+}
+
+.check-progress-text {
+  text-align: center;
+  font-family: var(--serif);
+  font-size: 12px;
+  color: var(--gold-deep);
+  letter-spacing: 0.2em;
+  margin-bottom: 24px;
+}
+
+.check-category {
+  margin-bottom: 24px;
+}
+
+.check-category-title {
+  font-family: var(--serif);
+  font-size: 14px;
+  color: var(--navy);
+  letter-spacing: 0.2em;
+  font-weight: 600;
+  padding: 12px 16px;
+  background: var(--bg-soft);
+  border-left: 3px solid var(--gold);
+  margin-bottom: 12px;
+}
+
+.check-list {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.check-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.3s ease;
+}
+
+.check-item:hover {
+  background: rgba(201, 169, 97, 0.05);
+  border-color: var(--gold-light);
+}
+
+.check-box {
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--gold);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  transition: all 0.3s ease;
+}
+
+.check-item.checked .check-box {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+
+.check-box::after {
+  content: '✓';
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.check-item.checked .check-box::after { opacity: 1; }
+
+.check-label {
+  font-size: 14px;
+  color: var(--text-main);
+  flex: 1;
+  letter-spacing: 0.05em;
+}
+
+.check-item.checked .check-label {
+  text-decoration: line-through;
+  color: var(--text-mute);
+}
+
+/* ============================================
+   Rules
+============================================ */
+.rules {
+  background: var(--bg-soft);
+}
+
+.rule-list {
+  list-style: none;
+  counter-reset: rule;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  padding: 8px;
+}
+
+.rule-item {
+  display: flex;
+  gap: 16px;
+  padding: 18px 20px;
+  border-bottom: 1px dashed var(--line);
+  counter-increment: rule;
+  align-items: flex-start;
+}
+
+.rule-item:last-child { border-bottom: none; }
+
+.rule-item::before {
+  content: counter(rule, decimal-leading-zero);
+  font-family: var(--serif);
+  font-size: 14px;
+  color: var(--gold);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+
+.rule-text {
+  font-size: 14px;
+  color: var(--text-sub);
+  line-height: 1.8;
+  letter-spacing: 0.03em;
+}
+
+.rule-text strong {
+  font-family: var(--serif);
+  color: var(--navy);
+  font-weight: 600;
+}
+
+/* ============================================
+   Footer
+============================================ */
+.footer {
+  background: var(--navy);
+  color: rgba(255, 255, 255, 0.7);
+  padding: 60px 24px 40px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.footer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: 
+    repeating-linear-gradient(45deg, transparent 0 30px, rgba(201, 169, 97, 0.05) 30px 31px);
+  pointer-events: none;
+}
+
+.footer-mark {
+  font-family: var(--serif);
+  font-size: 24px;
+  color: var(--gold);
+  margin-bottom: 16px;
+  letter-spacing: 0.3em;
+  position: relative;
+}
+
+.footer-text {
+  font-family: var(--serif);
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  margin-bottom: 8px;
+  position: relative;
+}
+
+.footer-mini {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.4);
+  letter-spacing: 0.15em;
+  margin-top: 24px;
+  position: relative;
+}
+
+/* ============================================
+   Responsive
+============================================ */
+@media (max-width: 480px) {
+  .section { padding: 60px 20px; }
+  .section-title { font-size: 26px; padding: 0 24px; }
+  .section-title::before, .section-title::after { width: 16px; }
+  .schedule-row { padding: 16px 20px; gap: 12px; }
+  .schedule-time { font-size: 16px; min-width: 48px; }
+  .day-header { padding: 20px 22px; }
+  .day-date { font-size: 20px; }
+  .dest-body { padding: 20px 22px; }
+  .dest-detail-inner { padding: 20px 22px 22px; }
+  .members-grid { gap: 32px; }
+  .member-avatar { width: 90px; height: 90px; font-size: 32px; }
+  .countdown-number { font-size: 56px; }
+  .lunch-body { padding: 18px 20px; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-pattern"></div>
+    <div class="hero-pattern-2"></div>
+    <div class="hero-content">
+      <div class="hero-mark">
+        <span class="hero-mark-inner">名</span>
+      </div>
+      <div class="hero-eyebrow">N A G O Y A . T R I P</div>
+      <h1 class="hero-title">
+        名古屋の旅
+        <span class="accent">ふたり 親戚 文化財</span>
+      </h1>
+      <div class="hero-subtitle">─ 二泊三日の歴史散策 ─</div>
+      <div class="hero-date">
+        <strong>2026.05.15</strong>
+        <span>—</span>
+        <strong>2026.05.17</strong>
+      </div>
+    </div>
+    <div class="hero-scroll">SCROLL</div>
+  </section>
+
+  <!-- ===== COUNTDOWN ===== -->
+  <section class="countdown">
+    <div class="countdown-label">─  D E P A R T U R E  ─</div>
+    <div>
+      <span class="countdown-number" id="countdown-num">--</span>
+      <span class="countdown-unit">日</span>
+    </div>
+    <div class="countdown-sub" id="countdown-sub">出発まで</div>
+  </section>
+
+  <!-- ===== MEMBERS ===== -->
+  <section class="section members" id="members">
+    <div class="section-header">
+      <div class="section-icon">👥</div>
+      <div class="section-eyebrow">M E M B E R S</div>
+      <h2 class="section-title">旅の仲間</h2>
+    </div>
+    <div class="members-grid">
+      <div class="member-card">
+        <div class="member-avatar">タ</div>
+        <div class="member-name">タイキ</div>
+      </div>
+      <div class="member-card">
+        <div class="member-avatar">ち</div>
+        <div class="member-name">ちゃあちゃん</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SCHEDULE ===== -->
+  <section class="section schedule" id="schedule">
+    <div class="section-header">
+      <div class="section-icon">⏰</div>
+      <div class="section-eyebrow">S C H E D U L E</div>
+      <h2 class="section-title">旅程</h2>
+      <div class="section-desc">各項目をタップして詳細を見る</div>
+    </div>
+
+    <!-- DAY 1 -->
+    <div class="day-block">
+      <div class="day-header">
+        <div class="day-num">D A Y   0 1</div>
+        <div class="day-date">5月15日(金)</div>
+        <div class="day-theme">─ 出発・徳川エリアで歴史と庭園 ─</div>
+      </div>
+      <ul class="schedule-list">
+        <li class="schedule-item">
+          <div class="schedule-row" onclick="toggleItem(this.parentElement)">
+            <div class="schedule-time">09:00</div>
+            <div class="schedule-body">
+              <div class="schedule-title-row">
+                <div>
+                  <div class="schedule-title">東京駅 出発</div>
+                  <div class="schedule-meta">のぞみ135号</div>
+                </div>
+                <button class="detail-toggle" onclick="event.stopPropagation();toggleItem(this.closest('.schedule-item'))">詳細</button>
+              </div>
+            </div>
+          </div>
+          <div class="detail-content">
+            <div class="detail-inner">
+              <div class="train-card">
+                <div class="train-row"><span class="train-label">列車</span><span class="train-value">のぞみ135号 / N700系16両</span></div>
+                <div class="train-row"><span class="train-label">時間</span><span class="train-value">09:00 → 10:39</span></div>
+                <div class="train-row"><span class="train-label">区間</span><span class="train-value">東京 → 名古屋</span></div>
+                <div class="train-row"><span class="train-label">座席</span><span class="train-value">4号車 14番 D / E席(普通車)</span></div>
+                <div class="train-row"><span class="train-label">予約No.</span><span class="train-value">2006</span></div>
+                <div class="train-row"><span class="train-label">乗車券</span><span class="train-value">ICカード(指定)</span></div>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="schedule-item">
+          <div class="schedule-row" onclick="toggleItem(this.parentElement)">
+            <div class="schedule-time">10:39</div>
+            <div class="schedule-body">
+              <div class="schedule-title-row">
+                <div>
+                  <div class="schedule-title">名古屋駅 到着</div>
+                  <div class="schedule-meta">レンタカー受取(11:00)</div>
+                </div>
+                <button class="detail-toggle" onclick="event.stopPropagation();toggleItem(this.closest('.schedule-item'))">詳細</button>
+              </div>
+            </div>
+          </div>
+          <div class="detail-content">
+            <div class="detail-inner">
+              <div class="detail-text">名古屋駅新幹線口で<strong>セルフレンタカー</strong>を受け取り、徳川エリアへ。荷物が多ければトランクへ収納。<br>予約番号: <strong>Z80191</strong> / 禁煙車</div>
+              <div class="detail-links">
+                <a href="https://www.google.com/maps/search/?api=1&query=名古屋駅新幹線口" target="_blank" rel="noopener" class="detail-link">📍 名古屋駅</a>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="schedule-item">
+          <div class="schedule-row" onclick="toggleItem(this.parentElement)">
+            <div class="schedule-time">11:30</div>
+            <div class="schedule-body">
+              <div class="schedule-title-row">
+                <div>
+                  <div class="schedule-title">名古屋駅周辺でランチ</div>
+                  <div class="schedule-meta">名古屋めし候補から選ぶ</div>
+                </div>
+                <button class="detail-toggle" onclick="event.stopPropagation();toggleItem(this.closest('.schedule-item'))">詳細</button>
+              </div>
+            </div>
+          </div>
+          <div class="detail-content">
+            <div class="detail-inner">
+              <div class="detail-text">名古屋駅で<strong>レンタカー受取後</strong>、駅近のお店でランチ。下記の<strong>名古屋めし候補11店</strong>からお好きなお店をどうぞ。</div>
+              <div class="detail-links">
+                <a href="#lunch" class="detail-link">🍜 ランチ候補を見る</a>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="schedule-item">
+          <div class="schedule-row" onclick="toggleItem(this.parentElement)">
+            <div class="schedule-time">13:30</div>
+            <div class="schedule-body">
+              <div class="schedule-title-row">
+                <div>
+                  <div class="schedule-title">徳川美術館</div>
+                  <div class="schedule-meta">尾張徳川家の至宝コレクション</div>
+                </div>
+                <button class="detail-toggle" onclick="event.stopPropagation();toggleItem(this.closest('.schedule-item'))">詳細</button>
+              </div>
+            </div>
+          </div>
+          <div class="detail-content">
+            <div class="detail-inner">
+              <img class="detail-image" src="https://www.tokugawa-art-museum.jp/wp-content/uploads/2019/12/main_visual.jpg" alt="徳川美術館" loading="lazy" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNTAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMxQjJBNEUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyQzNFNkIiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjUwMCIgZmlsbD0idXJsKCNnKSIvPjx0ZXh0IHg9IjQwMCIgeT0iMjQwIiBmb250LXNpemU9IjE2MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+8J+Pm++4jzwvdGV4dD48dGV4dCB4PSI0MDAiIHk9IjM3MCIgZm9udC1mYW1pbHk9InNlcmlmIiBmb250LXNpemU9IjMyIiBmb250LXdlaWdodD0iNjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjQzlBOTYxIiBsZXR0ZXItc3BhY2luZz0iNCI+5b6z5bed576O6KGT6aSoPC90ZXh0Pjwvc3ZnPg==&quot;">
+              <div class="detail-text">徳川家康公の遺品をはじめとする、<strong>尾張徳川家伝来の大名道具</strong>を収蔵・展示する国内屈指の美術館。国宝「源氏物語絵巻」をはじめ、刀剣、茶道具、能装束など武家文化の粋が集まる。</div>
+              <div class="detail-links">
+                <a href="https://www.tokugawa-art-museum.jp/" target="_blank" rel="noopener" class="detail-link">🌐 公式サイト</a>
+                <a href="https://www.google.com/maps/search/?api=1&query=徳川美術館" target="_blank" rel="noopener" class="detail-link">📍 マップ</a>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="schedule-item">
+          <div class="schedule-row" onclick="toggleItem(this.parentElement)">
+            <div class="schedule-time">15:30</div>
+            <div class="schedule-body">
+              <div class="schedule-title-row">
+                <div>
+                  <div class="schedule-title">徳川園</div>
+                  <div class="schedule-meta">池泉回遊式の大名庭園</div>
+                </div>
+                <button class="detail-toggle" onclick="event.stopPropagation();toggleItem(this.closest('.schedule-item'))">詳細</button>
+              </div>
+            </div>
+          </div>
+          <div class="detail-content">
+            <div class="detail-inner">
+              <img class="detail-image" src="https://www.tokugawaen.aichi.jp/img/top/main01.jpg" alt="徳川園" loading="lazy" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNTAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMzYTVjM2EiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM1YTdjNWEiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjUwMCIgZmlsbD0idXJsKCNnKSIvPjx0ZXh0IHg9IjQwMCIgeT0iMjQwIiBmb250LXNpemU9IjE2MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+8J+MszwvdGV4dD48dGV4dCB4PSI0MDAiIHk9IjM3MCIgZm9udC1mYW1pbHk9InNlcmlmIiBmb250LXNpemU9IjMyIiBmb250LXdlaWdodD0iNjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjQzlBOTYxIiBsZXR0ZXItc3BhY2luZz0iNCI+5b6z5bed5ZySPC90ZXh0Pjwvc3ZnPg==&quot;">
+              <div class="detail-text">徳川美術館に隣接する<strong>池泉回遊式の日本庭園</strong>。山・里・海をモチーフにした景観美と、四季折々の花や紅葉が楽しめる名所。5月は新緑が美しい時期。</div>
+              <div class="detail-links">
+                <a href="https://www.tokugawaen.aichi.jp/" target="_blank" rel="noopener" class="detail-link">🌐 公式サイト</a>
+                <a href="https://www.google.com/maps/search/?api=1&query=徳川園" target="_blank" rel="noopener" class="detail-link">📍 マップ</a>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="schedule-item">
+          <div class="schedule-row" onclick="toggleItem(this.parentElement)">
+            <div class="schedule-time">17:30</div>
+            <div class="schedule-body">
+              <div class="schedule-title-row">
+                <div>
+                  <div class="schedule-title">親戚宅へ(中村区稲西町)</div>
+                  <div class="schedule-meta">1日目 おやすみ</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- DAY 2 -->
+    <div class="day-block">
+      <div class="day-header">
+        <div class="day-num">D A Y   0 2</div>
+        <div class="day-date">5月16日(土)</div>
+        <div class="day-theme">─ 国宝犬山城と城下町散策 ─</div>
+      </div>
+      <ul class="schedule-list">
+        <li class="schedule-item">
+          <div class="schedule-row" onclick="toggleItem(this.parentElement)">
+            <div class="schedule-time">09:30</div>
+            <div class="schedule-body">
+              <div class="schedule-title-row">
+                <div>
+                  <div class="schedule-title">親戚宅 出発</div>
+                  <div class="schedule-meta">レンタカーで犬山へ(約45分)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="schedule-item">
+          <div class="schedule-row" onclick="toggleItem(this.parentElement)">
+            <div class="schedule-time">10:30</div>
+            <div class="schedule-body">
+              <div class="schedule-title-row">
+                <div>
+                  <div class="schedule-title">国宝 犬山城</div>
+                  <div class="schedule-meta">現存最古の木造天守</div>
+                </div>
+                <button class="detail-toggle" onclick="event.stopPropagation();toggleItem(this.closest('.schedule-item'))">詳細</button>
+              </div>
+            </div>
+          </div>
+          <div class="detail-content">
+            <div class="detail-inner">
+              <img class="detail-image" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Inuyama_Castle_2010-09.jpg/1280px-Inuyama_Castle_2010-09.jpg" alt="犬山城" loading="lazy" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNTAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMxQjJBNEUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzYTRkNmUiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjUwMCIgZmlsbD0idXJsKCNnKSIvPjx0ZXh0IHg9IjQwMCIgeT0iMjQwIiBmb250LXNpemU9IjE2MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+8J+PrzwvdGV4dD48dGV4dCB4PSI0MDAiIHk9IjM3MCIgZm9udC1mYW1pbHk9InNlcmlmIiBmb250LXNpemU9IjMyIiBmb250LXdlaWdodD0iNjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjQzlBOTYxIiBsZXR0ZXItc3BhY2luZz0iNCI+54qs5bGx5Z+OPC90ZXh0Pjwvc3ZnPg==&quot;">
+              <div class="detail-text">天文6年(1537年)築・<strong>現存する日本最古の木造天守</strong>のひとつで国宝。木曽川のほとりに建つ姿は「白帝城」とも称えられる。最上階からは濃尾平野と木曽川を一望できる絶景スポット。</div>
+              <div class="detail-links">
+                <a href="https://inuyama-castle.jp/" target="_blank" rel="noopener" class="detail-link">🌐 公式サイト</a>
+                <a href="https://www.google.com/maps/search/?api=1&query=犬山城" target="_blank" rel="noopener" class="detail-link">📍 マップ</a>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="schedule-item">
+          <div class="schedule-row" onclick="toggleItem(this.parentElement)">
+            <div class="schedule-time">13:00</div>
+            <div class="schedule-body">
+              <div class="schedule-title-row">
+                <div>
+                  <div class="schedule-title">犬山城下町でランチ</div>
+                  <div class="schedule-meta">食べ歩き or 城下町グルメ</div>
+                </div>
+                <button class="detail-toggle" onclick="event.stopPropagation();toggleItem(this.closest('.schedule-item'))">詳細</button>
+              </div>
+            </div>
+          </div>
+          <div class="detail-content">
+            <div class="detail-inner">
+              <img class="detail-image" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Honmachi-dori_in_Inuyama_castle_town.jpg/1280px-Honmachi-dori_in_Inuyama_castle_town.jpg" alt="昭和横丁" loading="lazy" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNTAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM4YjNhM2EiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNiYzUwNTAiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjUwMCIgZmlsbD0idXJsKCNnKSIvPjx0ZXh0IHg9IjQwMCIgeT0iMjQwIiBmb250LXNpemU9IjE2MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+8J+PrjwvdGV4dD48dGV4dCB4PSI0MDAiIHk9IjM3MCIgZm9udC1mYW1pbHk9InNlcmlmIiBmb250LXNpemU9IjMyIiBmb250LXdlaWdodD0iNjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmZmNWQ0IiBsZXR0ZXItc3BhY2luZz0iNCI+5pit5ZKM5qiq5LiBPC90ZXh0Pjwvc3ZnPg==&quot;">
+              <div class="detail-text">犬山城下町には<strong>昭和横丁</strong>(レトロな食べ歩きストリート)や、田楽茶屋・古民家カフェなど犬山ならではのグルメスポットが多数。お腹を空かせて散策を!</div>
+              <div class="detail-links">
+                <a href="https://inuyama-shouwayokocho.com/" target="_blank" rel="noopener" class="detail-link">🌐 昭和横丁 公式</a>
+                <a href="https://www.google.com/maps/search/?api=1&query=犬山+昭和横丁" target="_blank" rel="noopener" class="detail-link">📍 Googleマップ</a>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="schedule-item">
+          <div class="schedule-row" onclick="toggleItem(this.parentElement)">
+            <div class="schedule-time">15:00</div>
+            <div class="schedule-body">
+              <div class="schedule-title-row">
+                <div>
+                  <div class="schedule-title">城下町ぶらり散策</div>
+                  <div class="schedule-meta">古い町並み・カフェタイム</div>
+                </div>
+                <button class="detail-toggle" onclick="event.stopPropagation();toggleItem(this.closest('.schedule-item'))">詳細</button>
+              </div>
+            </div>
+          </div>
+          <div class="detail-content">
+            <div class="detail-inner">
+              <div class="detail-text">江戸時代の風情を残す<strong>本町通り</strong>を中心に、お茶屋や和雑貨、古民家カフェを巡る。三光稲荷神社の<strong>ハート絵馬</strong>もフォトスポットとして人気。</div>
+              <div class="detail-links">
+                <a href="https://www.google.com/maps/search/?api=1&query=犬山城下町" target="_blank" rel="noopener" class="detail-link">📍 城下町マップ</a>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="schedule-item">
+          <div class="schedule-row" onclick="toggleItem(this.parentElement)">
+            <div class="schedule-time">17:00</div>
+            <div class="schedule-body">
+              <div class="schedule-title-row">
+                <div>
+                  <div class="schedule-title">親戚宅へ戻る</div>
+                  <div class="schedule-meta">2日目 おやすみ</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- DAY 3 -->
+    <div class="day-block">
+      <div class="day-header">
+        <div class="day-num">D A Y   0 3</div>
+        <div class="day-date">5月17日(日)</div>
+        <div class="day-theme">─ 熱田神宮で旅の終わりを ─</div>
+      </div>
+      <ul class="schedule-list">
+        <li class="schedule-item">
+          <div class="schedule-row" onclick="toggleItem(this.parentElement)">
+            <div class="schedule-time">09:30</div>
+            <div class="schedule-body">
+              <div class="schedule-title-row">
+                <div>
+                  <div class="schedule-title">親戚宅 出発</div>
+                  <div class="schedule-meta">熱田神宮へ(約20分)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="schedule-item">
+          <div class="schedule-row" onclick="toggleItem(this.parentElement)">
+            <div class="schedule-time">10:00</div>
+            <div class="schedule-body">
+              <div class="schedule-title-row">
+                <div>
+                  <div class="schedule-title">熱田神宮</div>
+                  <div class="schedule-meta">三種の神器・草薙剣を祀る</div>
+                </div>
+                <button class="detail-toggle" onclick="event.stopPropagation();toggleItem(this.closest('.schedule-item'))">詳細</button>
+              </div>
+            </div>
+          </div>
+          <div class="detail-content">
+            <div class="detail-inner">
+              <img class="detail-image" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Atsuta-jingu_Honguu.jpg/1280px-Atsuta-jingu_Honguu.jpg" alt="熱田神宮" loading="lazy" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNTAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM3YTFlMWUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNhMTM4MzgiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjUwMCIgZmlsbD0idXJsKCNnKSIvPjx0ZXh0IHg9IjQwMCIgeT0iMjQwIiBmb250LXNpemU9IjE2MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+4pup77iPPC90ZXh0Pjx0ZXh0IHg9IjQwMCIgeT0iMzcwIiBmb250LWZhbWlseT0ic2VyaWYiIGZvbnQtc2l6ZT0iMzIiIGZvbnQtd2VpZ2h0PSI2MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNDOUE5NjEiIGxldHRlci1zcGFjaW5nPSI0Ij7nhrHnlLDnpZ7lrq48L3RleHQ+PC9zdmc+&quot;">
+              <div class="detail-text">創建約1900年・<strong>三種の神器の一つ「草薙神剣」</strong>を御神体とする全国屈指の大社。広大な境内は鬱蒼とした森に包まれ、樹齢千年とも言われる<strong>大楠</strong>は必見。</div>
+              <div class="detail-links">
+                <a href="https://www.atsutajingu.or.jp/" target="_blank" rel="noopener" class="detail-link">🌐 公式サイト</a>
+                <a href="https://www.google.com/maps/search/?api=1&query=熱田神宮" target="_blank" rel="noopener" class="detail-link">📍 マップ</a>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="schedule-item">
+          <div class="schedule-row" onclick="toggleItem(this.parentElement)">
+            <div class="schedule-time">12:00</div>
+            <div class="schedule-body">
+              <div class="schedule-title-row">
+                <div>
+                  <div class="schedule-title">名古屋駅周辺でランチ</div>
+                  <div class="schedule-meta">最後の名古屋めしを堪能</div>
+                </div>
+                <button class="detail-toggle" onclick="event.stopPropagation();toggleItem(this.closest('.schedule-item'))">詳細</button>
+              </div>
+            </div>
+          </div>
+          <div class="detail-content">
+            <div class="detail-inner">
+              <div class="detail-text">熱田神宮から名古屋駅へ戻り、<strong>最終日のランチ</strong>。新幹線時刻まで余裕を持って、名古屋めし候補11店からお気に入りのお店をどうぞ。</div>
+              <div class="detail-links">
+                <a href="#lunch" class="detail-link">🍜 ランチ候補を見る</a>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="schedule-item">
+          <div class="schedule-row" onclick="toggleItem(this.parentElement)">
+            <div class="schedule-time">14:00</div>
+            <div class="schedule-body">
+              <div class="schedule-title-row">
+                <div>
+                  <div class="schedule-title">お土産タイム</div>
+                  <div class="schedule-meta">名古屋駅周辺で銘菓選び</div>
+                </div>
+                <button class="detail-toggle" onclick="event.stopPropagation();toggleItem(this.closest('.schedule-item'))">詳細</button>
+              </div>
+            </div>
+          </div>
+          <div class="detail-content">
+            <div class="detail-inner">
+              <div class="detail-text">名古屋駅構内の<strong>ギフトステーション・グランドキヨスク</strong>で名古屋銘菓をチェック。定番は「ういろう(青柳総本家)」「なごやん」「赤福」「両口屋是清の千なり」「ピヨリン」など。</div>
+            </div>
+          </div>
+        </li>
+        <li class="schedule-item">
+          <div class="schedule-row" onclick="toggleItem(this.parentElement)">
+            <div class="schedule-time">15:30</div>
+            <div class="schedule-body">
+              <div class="schedule-title-row">
+                <div>
+                  <div class="schedule-title">レンタカー返却</div>
+                  <div class="schedule-meta">名古屋駅新幹線口</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="schedule-item">
+          <div class="schedule-row" onclick="toggleItem(this.parentElement)">
+            <div class="schedule-time">16:29</div>
+            <div class="schedule-body">
+              <div class="schedule-title-row">
+                <div>
+                  <div class="schedule-title">名古屋駅 出発</div>
+                  <div class="schedule-meta">のぞみ262号</div>
+                </div>
+                <button class="detail-toggle" onclick="event.stopPropagation();toggleItem(this.closest('.schedule-item'))">詳細</button>
+              </div>
+            </div>
+          </div>
+          <div class="detail-content">
+            <div class="detail-inner">
+              <div class="train-card">
+                <div class="train-row"><span class="train-label">列車</span><span class="train-value">のぞみ262号 / N700系16両</span></div>
+                <div class="train-row"><span class="train-label">時間</span><span class="train-value">16:29 → 18:06</span></div>
+                <div class="train-row"><span class="train-label">区間</span><span class="train-value">名古屋 → 東京</span></div>
+                <div class="train-row"><span class="train-label">座席</span><span class="train-value">4号車 8番 A / B席(普通車)</span></div>
+                <div class="train-row"><span class="train-label">予約No.</span><span class="train-value">2007</span></div>
+                <div class="train-row"><span class="train-label">乗車券</span><span class="train-value">ICカード(指定)</span></div>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="schedule-item">
+          <div class="schedule-row" onclick="toggleItem(this.parentElement)">
+            <div class="schedule-time">18:06</div>
+            <div class="schedule-body">
+              <div class="schedule-title-row">
+                <div>
+                  <div class="schedule-title">東京駅 到着</div>
+                  <div class="schedule-meta">おかえりなさい</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== DESTINATIONS ===== -->
+  <section class="section destinations" id="destinations">
+    <div class="section-header">
+      <div class="section-icon">🏯</div>
+      <div class="section-eyebrow">D E S T I N A T I O N S</div>
+      <h2 class="section-title">目的地</h2>
+      <div class="section-desc">確定3スポットの詳細</div>
+    </div>
+
+    <!-- DEST 1 -->
+    <div class="dest-card">
+      <img class="dest-image" src="https://www.tokugawaen.aichi.jp/img/top/main01.jpg" alt="徳川園" loading="lazy" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNTAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMzYTVjM2EiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM1YTdjNWEiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjUwMCIgZmlsbD0idXJsKCNnKSIvPjx0ZXh0IHg9IjQwMCIgeT0iMjQwIiBmb250LXNpemU9IjE2MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+8J+MszwvdGV4dD48dGV4dCB4PSI0MDAiIHk9IjM3MCIgZm9udC1mYW1pbHk9InNlcmlmIiBmb250LXNpemU9IjMyIiBmb250LXdlaWdodD0iNjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjQzlBOTYxIiBsZXR0ZXItc3BhY2luZz0iNCI+5b6z5bed5ZySPC90ZXh0Pjwvc3ZnPg==&quot;">
+      <div class="dest-body">
+        <div class="dest-day">D A Y   0 1   ─   1 5 : 3 0</div>
+        <div class="dest-title">徳川美術館 & 徳川園</div>
+        <div class="dest-tagline">尾張徳川家の歴史と庭園を一度に</div>
+        <button class="btn-detail" onclick="toggleItem(this.closest('.dest-card'))">詳細を見る</button>
+        <div class="dest-detail">
+          <div class="dest-detail-inner">
+            <ul class="dest-info-list">
+              <li><strong>所在地</strong><span>名古屋市東区徳川町1017</span></li>
+              <li><strong>営業時間</strong><span>10:00〜17:00 (入館16:30まで)</span></li>
+              <li><strong>休館日</strong><span>月曜(祝日の場合は翌平日)</span></li>
+              <li><strong>料金</strong><span>美術館 一般1,600円 / 庭園 一般300円</span></li>
+              <li><strong>所要時間</strong><span>美術館90分 + 庭園60分 ≒ 約2.5時間</span></li>
+            </ul>
+            <div class="dest-text">国宝「源氏物語絵巻」を始め、刀剣・茶道具・能装束など、<strong>武家文化の至宝</strong>が一堂に。隣接する徳川園では、<strong>5月の新緑</strong>と池泉回遊式の景観美が楽しめます。歴史と自然を同時に味わえる、名古屋随一の文化スポット。</div>
+            <div class="detail-links">
+              <a href="https://www.tokugawa-art-museum.jp/" target="_blank" rel="noopener" class="detail-link">🌐 美術館 公式</a>
+              <a href="https://www.tokugawaen.aichi.jp/" target="_blank" rel="noopener" class="detail-link">🌐 徳川園 公式</a>
+              <a href="https://www.google.com/maps/search/?api=1&query=徳川美術館" target="_blank" rel="noopener" class="detail-link">📍 マップ</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DEST 2 -->
+    <div class="dest-card">
+      <img class="dest-image" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Inuyama_Castle_2010-09.jpg/1280px-Inuyama_Castle_2010-09.jpg" alt="犬山城" loading="lazy" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNTAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMxQjJBNEUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzYTRkNmUiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjUwMCIgZmlsbD0idXJsKCNnKSIvPjx0ZXh0IHg9IjQwMCIgeT0iMjQwIiBmb250LXNpemU9IjE2MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+8J+PrzwvdGV4dD48dGV4dCB4PSI0MDAiIHk9IjM3MCIgZm9udC1mYW1pbHk9InNlcmlmIiBmb250LXNpemU9IjMyIiBmb250LXdlaWdodD0iNjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjQzlBOTYxIiBsZXR0ZXItc3BhY2luZz0iNCI+54qs5bGx5Z+OPC90ZXh0Pjwvc3ZnPg==&quot;">
+      <div class="dest-body">
+        <div class="dest-day">D A Y   0 2   ─   1 0 : 3 0</div>
+        <div class="dest-title">国宝 犬山城</div>
+        <div class="dest-tagline">現存最古の木造天守と城下町</div>
+        <button class="btn-detail" onclick="toggleItem(this.closest('.dest-card'))">詳細を見る</button>
+        <div class="dest-detail">
+          <div class="dest-detail-inner">
+            <ul class="dest-info-list">
+              <li><strong>所在地</strong><span>愛知県犬山市犬山北古券65-2</span></li>
+              <li><strong>営業時間</strong><span>9:00〜17:00 (入場16:30まで)</span></li>
+              <li><strong>休城日</strong><span>12/29〜12/31</span></li>
+              <li><strong>料金</strong><span>大人 550円</span></li>
+              <li><strong>所要時間</strong><span>天守60分 + 城下町散策2〜3時間</span></li>
+            </ul>
+            <div class="dest-text">天文6年(1537年)築・<strong>現存12天守の中で最古</strong>の木造天守。最上階の<strong>廻り縁</strong>からは木曽川と濃尾平野を360度見渡せる絶景。城下町も同時に楽しめ、ハート絵馬で有名な<strong>三光稲荷神社</strong>も隣接。</div>
+            <div class="detail-links">
+              <a href="https://inuyama-castle.jp/" target="_blank" rel="noopener" class="detail-link">🌐 公式サイト</a>
+              <a href="https://www.google.com/maps/search/?api=1&query=犬山城" target="_blank" rel="noopener" class="detail-link">📍 マップ</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DEST 3 -->
+    <div class="dest-card">
+      <img class="dest-image" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Atsuta-jingu_Honguu.jpg/1280px-Atsuta-jingu_Honguu.jpg" alt="熱田神宮" loading="lazy" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNTAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM3YTFlMWUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNhMTM4MzgiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjUwMCIgZmlsbD0idXJsKCNnKSIvPjx0ZXh0IHg9IjQwMCIgeT0iMjQwIiBmb250LXNpemU9IjE2MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+4pup77iPPC90ZXh0Pjx0ZXh0IHg9IjQwMCIgeT0iMzcwIiBmb250LWZhbWlseT0ic2VyaWYiIGZvbnQtc2l6ZT0iMzIiIGZvbnQtd2VpZ2h0PSI2MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNDOUE5NjEiIGxldHRlci1zcGFjaW5nPSI0Ij7nhrHnlLDnpZ7lrq48L3RleHQ+PC9zdmc+&quot;">
+      <div class="dest-body">
+        <div class="dest-day">D A Y   0 3   ─   1 0 : 0 0</div>
+        <div class="dest-title">熱田神宮</div>
+        <div class="dest-tagline">三種の神器を祀る千年の杜</div>
+        <button class="btn-detail" onclick="toggleItem(this.closest('.dest-card'))">詳細を見る</button>
+        <div class="dest-detail">
+          <div class="dest-detail-inner">
+            <ul class="dest-info-list">
+              <li><strong>所在地</strong><span>名古屋市熱田区神宮1-1-1</span></li>
+              <li><strong>参拝時間</strong><span>境内自由 (宝物館 9:00〜16:30)</span></li>
+              <li><strong>料金</strong><span>境内無料 / 宝物館 大人500円</span></li>
+              <li><strong>所要時間</strong><span>本宮〜大楠 約60〜90分</span></li>
+            </ul>
+            <div class="dest-text">三種の神器<strong>「草薙神剣」</strong>を御神体とする、伊勢神宮に次ぐ格式の大社。樹齢約1000年の<strong>大楠</strong>、信長が奉納した<strong>信長塀</strong>、日本三大土塀のひとつなど見どころ多数。境内の<strong>宮きしめん</strong>も名物。</div>
+            <div class="detail-links">
+              <a href="https://www.atsutajingu.or.jp/" target="_blank" rel="noopener" class="detail-link">🌐 公式サイト</a>
+              <a href="https://www.google.com/maps/search/?api=1&query=熱田神宮" target="_blank" rel="noopener" class="detail-link">📍 マップ</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LUNCH ===== -->
+  <section class="section" style="background: var(--bg-card);" id="lunch">
+    <div class="section-header">
+      <div class="section-icon">🍜</div>
+      <div class="section-eyebrow">L U N C H</div>
+      <h2 class="section-title">名古屋めし候補</h2>
+      <div class="section-desc">候補11店から旅の途中で選んでね</div>
+    </div>
+    <div class="lunch-grid">
+
+      <!-- 1. 山本屋本店 -->
+      <div class="lunch-card">
+        <img class="lunch-image" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Misonikomiudon.jpg/1280px-Misonikomiudon.jpg" alt="味噌煮込みうどん" loading="lazy" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNTAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM3YTRhMWEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNhMTY2MzQiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjUwMCIgZmlsbD0idXJsKCNnKSIvPjx0ZXh0IHg9IjQwMCIgeT0iMjQwIiBmb250LXNpemU9IjE2MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+8J+NnDwvdGV4dD48dGV4dCB4PSI0MDAiIHk9IjM3MCIgZm9udC1mYW1pbHk9InNlcmlmIiBmb250LXNpemU9IjMyIiBmb250LXdlaWdodD0iNjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZjRkNTg5IiBsZXR0ZXItc3BhY2luZz0iNCI+5ZGz5ZmM54Wu6L6844G/44GG44Gp44KTPC90ZXh0Pjwvc3ZnPg==&quot;">
+        <div class="lunch-body">
+          <div class="lunch-day">N o .  0 1</div>
+          <div class="lunch-name">山本屋本店</div>
+          <div class="lunch-genre">味噌煮込みうどん / 名古屋名物</div>
+          <button class="btn-detail" onclick="toggleItem(this.closest('.lunch-card'))">詳細を見る</button>
+          <div class="lunch-detail-content">
+            <div class="lunch-detail-inner">
+              <div class="dest-text">名古屋めしの代表格・<strong>味噌煮込みうどん</strong>の超有名老舗。八丁味噌のコクと独特な硬さの麺が名物。土鍋でぐつぐつ提供される一杯は名古屋めしの代名詞。</div>
+              <div class="detail-links">
+                <a href="http://yamamotoyahonten.co.jp/" target="_blank" rel="noopener" class="detail-link">🌐 公式サイト</a>
+                <a href="https://www.google.com/maps/search/?api=1&query=山本屋本店+エスカ店" target="_blank" rel="noopener" class="detail-link">📍 Googleマップ</a>
+                <a href="https://www.instagram.com/yamamotoyahonten_official/" target="_blank" rel="noopener" class="detail-link">📷 Instagram</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. 東京竹葉亭 -->
+      <div class="lunch-card">
+        <img class="lunch-image" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Hitsumabushi_001.jpg/1280px-Hitsumabushi_001.jpg" alt="ひつまぶし" loading="lazy" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNTAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM1YTNhMWEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM4YjVhMmEiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjUwMCIgZmlsbD0idXJsKCNnKSIvPjx0ZXh0IHg9IjQwMCIgeT0iMjQwIiBmb250LXNpemU9IjE2MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+8J+NmjwvdGV4dD48dGV4dCB4PSI0MDAiIHk9IjM3MCIgZm9udC1mYW1pbHk9InNlcmlmIiBmb250LXNpemU9IjMyIiBmb250LXdlaWdodD0iNjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZDRhNTVhIiBsZXR0ZXItc3BhY2luZz0iNCI+44Gy44Gk44G+44G244GXPC90ZXh0Pjwvc3ZnPg==&quot;">
+        <div class="lunch-body">
+          <div class="lunch-day">N o .  0 2</div>
+          <div class="lunch-name">東京竹葉亭 名古屋店</div>
+          <div class="lunch-genre">江戸前うなぎ / ひつまぶし</div>
+          <button class="btn-detail" onclick="toggleItem(this.closest('.lunch-card'))">詳細を見る</button>
+          <div class="lunch-detail-content">
+            <div class="lunch-detail-inner">
+              <div class="dest-text">JRセントラルタワーズ内の老舗。<strong>江戸前うなぎ</strong>と日本料理を堪能できる名店。ひつまぶしは「そのまま→薬味→出汁茶漬け」の三段階で楽しむ名古屋めしの王道。</div>
+              <div class="detail-links">
+                <a href="https://www.chikuyotei.com/" target="_blank" rel="noopener" class="detail-link">🌐 公式サイト</a>
+                <a href="https://www.google.com/maps/search/?api=1&query=東京竹葉亭+名古屋店+JRセントラルタワーズ" target="_blank" rel="noopener" class="detail-link">📍 Googleマップ</a>
+                <a href="https://www.instagram.com/tokyochikuyotei/" target="_blank" rel="noopener" class="detail-link">📷 Instagram</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. 光村 -->
+      <div class="lunch-card">
+        <img class="lunch-image" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Tendon_001.jpg/1280px-Tendon_001.jpg" alt="かき揚げ丼" loading="lazy" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNTAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNhODczMmEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNkNDk4NTAiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjUwMCIgZmlsbD0idXJsKCNnKSIvPjx0ZXh0IHg9IjQwMCIgeT0iMjQwIiBmb250LXNpemU9IjE2MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+8J+NpDwvdGV4dD48dGV4dCB4PSI0MDAiIHk9IjM3MCIgZm9udC1mYW1pbHk9InNlcmlmIiBmb250LXNpemU9IjMyIiBmb250LXdlaWdodD0iNjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmZmNWQ0IiBsZXR0ZXItc3BhY2luZz0iNCI+44GL44GN5o+a44GS5Li8PC90ZXh0Pjwvc3ZnPg==&quot;">
+        <div class="lunch-body">
+          <div class="lunch-day">N o .  0 3</div>
+          <div class="lunch-name">光村(みつむら)</div>
+          <div class="lunch-genre">天ぷら / 伝説のかき揚げ丼</div>
+          <button class="btn-detail" onclick="toggleItem(this.closest('.lunch-card'))">詳細を見る</button>
+          <div class="lunch-detail-content">
+            <div class="lunch-detail-inner">
+              <div class="dest-text"><strong>かき揚げ丼が伝説的</strong>な人気を誇る、行列必至の天ぷらの名店。一度は食べたい、名古屋天ぷら界の頂点。</div>
+              <div class="detail-links">
+                <a href="http://mitsumura-kakiage.com/" target="_blank" rel="noopener" class="detail-link">🌐 公式サイト</a>
+                <a href="https://www.google.com/maps/search/?api=1&query=光村+天ぷら+名古屋" target="_blank" rel="noopener" class="detail-link">📍 Googleマップ</a>
+                <a href="https://www.instagram.com/mitsumura_nagoya/" target="_blank" rel="noopener" class="detail-link">📷 Instagram</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. 八幡屋 -->
+      <div class="lunch-card">
+        <img class="lunch-image" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Kushikatu_001.jpg/1280px-Kushikatu_001.jpg" alt="串カツ" loading="lazy" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNTAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM3YTNhMWEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNhODVhMmEiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjUwMCIgZmlsbD0idXJsKCNnKSIvPjx0ZXh0IHg9IjQwMCIgeT0iMjQwIiBmb250LXNpemU9IjE2MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+8J+NojwvdGV4dD48dGV4dCB4PSI0MDAiIHk9IjM3MCIgZm9udC1mYW1pbHk9InNlcmlmIiBmb250LXNpemU9IjMyIiBmb250LXdlaWdodD0iNjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZjRjZjgwIiBsZXR0ZXItc3BhY2luZz0iNCI+5Liy44Kr44OEPC90ZXh0Pjwvc3ZnPg==&quot;">
+        <div class="lunch-body">
+          <div class="lunch-day">N o .  0 4</div>
+          <div class="lunch-name">八幡屋(やわたや)</div>
+          <div class="lunch-genre">串カツ / どて煮 / 昔ながらの名古屋飯</div>
+          <button class="btn-detail" onclick="toggleItem(this.closest('.lunch-card'))">詳細を見る</button>
+          <div class="lunch-detail-content">
+            <div class="lunch-detail-inner">
+              <div class="dest-text"><strong>串カツ・どて煮が名物</strong>。昔ながらの活気ある名古屋の味をランチでも楽しめる。下町の雰囲気で名古屋めしを堪能。</div>
+              <div class="detail-links">
+                <a href="https://yahataya.net/" target="_blank" rel="noopener" class="detail-link">🌐 公式サイト</a>
+                <a href="https://www.google.com/maps/search/?api=1&query=八幡屋+名古屋+串カツ" target="_blank" rel="noopener" class="detail-link">📍 Googleマップ</a>
+                <a href="https://www.instagram.com/yahataya_nagoya/" target="_blank" rel="noopener" class="detail-link">📷 Instagram</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. 立ち食い寿司 極 -->
+      <div class="lunch-card">
+        <img class="lunch-image" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Sushi_2.jpg/1280px-Sushi_2.jpg" alt="寿司" loading="lazy" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNTAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMxQjJBNEUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzYTRkNmUiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjUwMCIgZmlsbD0idXJsKCNnKSIvPjx0ZXh0IHg9IjQwMCIgeT0iMjQwIiBmb250LXNpemU9IjE2MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+8J+NozwvdGV4dD48dGV4dCB4PSI0MDAiIHk9IjM3MCIgZm9udC1mYW1pbHk9InNlcmlmIiBmb250LXNpemU9IjMyIiBmb250LXdlaWdodD0iNjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZjRmNGY0IiBsZXR0ZXItc3BhY2luZz0iNCI+5a+/5Y+4PC90ZXh0Pjwvc3ZnPg==&quot;">
+        <div class="lunch-body">
+          <div class="lunch-day">N o .  0 5</div>
+          <div class="lunch-name">立ち食い寿司 極</div>
+          <div class="lunch-genre">本格寿司 / コスパ最強</div>
+          <button class="btn-detail" onclick="toggleItem(this.closest('.lunch-card'))">詳細を見る</button>
+          <div class="lunch-detail-content">
+            <div class="lunch-detail-inner">
+              <div class="dest-text">「立ち食い」の枠を超えたクオリティで、<strong>コスパ最強の本格寿司</strong>が楽しめる名駅店。サクッと食べてサクッと出られるスピード感も魅力。</div>
+              <div class="detail-links">
+                <a href="https://sushikiwami.com/" target="_blank" rel="noopener" class="detail-link">🌐 公式サイト</a>
+                <a href="https://www.google.com/maps/search/?api=1&query=立ち食い寿司+極+名駅4丁目店" target="_blank" rel="noopener" class="detail-link">📍 Googleマップ</a>
+                <a href="https://www.instagram.com/sushikiwami/" target="_blank" rel="noopener" class="detail-link">📷 Instagram</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. 花かるた -->
+      <div class="lunch-card">
+        <img class="lunch-image" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Maguro_sashimi.jpg/1280px-Maguro_sashimi.jpg" alt="本まぐろ" loading="lazy" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNTAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM1YTFlMWUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM4YjM4MzgiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjUwMCIgZmlsbD0idXJsKCNnKSIvPjx0ZXh0IHg9IjQwMCIgeT0iMjQwIiBmb250LXNpemU9IjE2MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+8J+QnzwvdGV4dD48dGV4dCB4PSI0MDAiIHk9IjM3MCIgZm9udC1mYW1pbHk9InNlcmlmIiBmb250LXNpemU9IjMyIiBmb250LXdlaWdodD0iNjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZjRhOGE4IiBsZXR0ZXItc3BhY2luZz0iNCI+5pys44G+44GQ44KNPC90ZXh0Pjwvc3ZnPg==&quot;">
+        <div class="lunch-body">
+          <div class="lunch-day">N o .  0 6</div>
+          <div class="lunch-name">本まぐろと名古屋飯 花かるた</div>
+          <div class="lunch-genre">本まぐろ / ひつまぶし / 和モダン</div>
+          <button class="btn-detail" onclick="toggleItem(this.closest('.lunch-card'))">詳細を見る</button>
+          <div class="lunch-detail-content">
+            <div class="lunch-detail-inner">
+              <div class="dest-text"><strong>本まぐろとひつまぶし等の名古屋めしを同時に楽しめる</strong>和モダン居酒屋。ランチでもまぐろが食べたい時にぴったり。</div>
+              <div class="detail-links">
+                <a href="https://hanakaruta-meieki.com/" target="_blank" rel="noopener" class="detail-link">🌐 公式サイト</a>
+                <a href="https://www.google.com/maps/search/?api=1&query=花かるた+名駅+まぐろ" target="_blank" rel="noopener" class="detail-link">📍 Googleマップ</a>
+                <a href="https://www.instagram.com/hanakaruta_nagoya/" target="_blank" rel="noopener" class="detail-link">📷 Instagram</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. 和食 竜むら -->
+      <div class="lunch-card">
+        <img class="lunch-image" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Kaiseki_dish_002.jpg/1280px-Kaiseki_dish_002.jpg" alt="日本料理" loading="lazy" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNTAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMzYTRhM2EiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM1YTZhNWEiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjUwMCIgZmlsbD0idXJsKCNnKSIvPjx0ZXh0IHg9IjQwMCIgeT0iMjQwIiBmb250LXNpemU9IjE2MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+8J+NsTwvdGV4dD48dGV4dCB4PSI0MDAiIHk9IjM3MCIgZm9udC1mYW1pbHk9InNlcmlmIiBmb250LXNpemU9IjMyIiBmb250LXdlaWdodD0iNjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjQzlBOTYxIiBsZXR0ZXItc3BhY2luZz0iNCI+5pel5pys5paZ55CGPC90ZXh0Pjwvc3ZnPg==&quot;">
+        <div class="lunch-body">
+          <div class="lunch-day">N o .  0 7</div>
+          <div class="lunch-name">和食 竜むら 名古屋駅前店</div>
+          <div class="lunch-genre">老舗日本料理 / モダン空間</div>
+          <button class="btn-detail" onclick="toggleItem(this.closest('.lunch-card'))">詳細を見る</button>
+          <div class="lunch-detail-content">
+            <div class="lunch-detail-inner">
+              <div class="dest-text">創業から続く<strong>伝統の味をモダンな空間で楽しめる</strong>老舗日本料理店。きちんとした和食をいただきたい時に。</div>
+              <div class="detail-links">
+                <a href="http://www.tatsumura.jp/" target="_blank" rel="noopener" class="detail-link">🌐 公式サイト</a>
+                <a href="https://www.google.com/maps/search/?api=1&query=和食+竜むら+名古屋駅前店" target="_blank" rel="noopener" class="detail-link">📍 Googleマップ</a>
+                <a href="https://www.instagram.com/tatsumura_meieki/" target="_blank" rel="noopener" class="detail-link">📷 Instagram</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8. 福福 -->
+      <div class="lunch-card">
+        <img class="lunch-image" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Yu-dofu.jpg/1280px-Yu-dofu.jpg" alt="鶏と豆腐" loading="lazy" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNTAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNhODkwNjAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNjOWIwODAiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjUwMCIgZmlsbD0idXJsKCNnKSIvPjx0ZXh0IHg9IjQwMCIgeT0iMjQwIiBmb250LXNpemU9IjE2MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+8J+NsjwvdGV4dD48dGV4dCB4PSI0MDAiIHk9IjM3MCIgZm9udC1mYW1pbHk9InNlcmlmIiBmb250LXNpemU9IjMyIiBmb250LXdlaWdodD0iNjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmZmNWQ0IiBsZXR0ZXItc3BhY2luZz0iNCI+6baP44Go6LGG6IWQPC90ZXh0Pjwvc3ZnPg==&quot;">
+        <div class="lunch-body">
+          <div class="lunch-day">N o .  0 8</div>
+          <div class="lunch-name">豆家別邸 鶏とおとうふ 福福</div>
+          <div class="lunch-genre">鶏料理 / 豆腐料理 / 個室完備</div>
+          <button class="btn-detail" onclick="toggleItem(this.closest('.lunch-card'))">詳細を見る</button>
+          <div class="lunch-detail-content">
+            <div class="lunch-detail-inner">
+              <div class="dest-text"><strong>「鶏と豆腐」にこだわった</strong>、個室完備の落ち着いた和食店。ヘルシー志向のランチに。</div>
+              <div class="detail-links">
+                <a href="https://fukufuku.genge.co.jp/" target="_blank" rel="noopener" class="detail-link">🌐 公式サイト</a>
+                <a href="https://www.google.com/maps/search/?api=1&query=豆家別邸+鶏とおとうふ+福福+名駅" target="_blank" rel="noopener" class="detail-link">📍 Googleマップ</a>
+                <a href="https://www.instagram.com/fukufuku_meieki/" target="_blank" rel="noopener" class="detail-link">📷 Instagram</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 9. 串亭 -->
+      <div class="lunch-card">
+        <img class="lunch-image" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Kushiage_in_Kyoto.jpg/1280px-Kushiage_in_Kyoto.jpg" alt="串揚げ" loading="lazy" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNTAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM4YjVhMWEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNiYzdhM2EiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjUwMCIgZmlsbD0idXJsKCNnKSIvPjx0ZXh0IHg9IjQwMCIgeT0iMjQwIiBmb250LXNpemU9IjE2MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+8J+NojwvdGV4dD48dGV4dCB4PSI0MDAiIHk9IjM3MCIgZm9udC1mYW1pbHk9InNlcmlmIiBmb250LXNpemU9IjMyIiBmb250LXdlaWdodD0iNjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZjRjZjgwIiBsZXR0ZXItc3BhY2luZz0iNCI+5Liy5o+a44GSPC90ZXh0Pjwvc3ZnPg==&quot;">
+        <div class="lunch-body">
+          <div class="lunch-day">N o .  0 9</div>
+          <div class="lunch-name">東京恵比寿 串亭 大名古屋ビルヂング</div>
+          <div class="lunch-genre">串揚げ / 旬の食材</div>
+          <button class="btn-detail" onclick="toggleItem(this.closest('.lunch-card'))">詳細を見る</button>
+          <div class="lunch-detail-content">
+            <div class="lunch-detail-inner">
+              <div class="dest-text">旬の食材を一本ずつ丁寧に揚げる、<strong>シックな空間の串揚げ専門店</strong>。大名古屋ビルヂング内で、ちょっと贅沢なランチに。</div>
+              <div class="detail-links">
+                <a href="https://www.kushitei.jp/" target="_blank" rel="noopener" class="detail-link">🌐 公式サイト</a>
+                <a href="https://www.google.com/maps/search/?api=1&query=串亭+大名古屋ビルヂング" target="_blank" rel="noopener" class="detail-link">📍 Googleマップ</a>
+                <a href="https://www.instagram.com/kushitei_official/" target="_blank" rel="noopener" class="detail-link">📷 Instagram</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 10. おばんざいHACHI -->
+      <div class="lunch-card">
+        <img class="lunch-image" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Japanese_set_meal_by_HarcoRutgers_in_Tokyo.jpg/1280px-Japanese_set_meal_by_HarcoRutgers_in_Tokyo.jpg" alt="おばんざい" loading="lazy" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNTAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM2YTdhM2EiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM4YjlhNWEiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjUwMCIgZmlsbD0idXJsKCNnKSIvPjx0ZXh0IHg9IjQwMCIgeT0iMjQwIiBmb250LXNpemU9IjE2MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+8J+NtTwvdGV4dD48dGV4dCB4PSI0MDAiIHk9IjM3MCIgZm9udC1mYW1pbHk9InNlcmlmIiBmb250LXNpemU9IjMyIiBmb250LXdlaWdodD0iNjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZjRmNGQ0IiBsZXR0ZXItc3BhY2luZz0iNCI+44GK44Gw44KT44GW44GEPC90ZXh0Pjwvc3ZnPg==&quot;">
+        <div class="lunch-body">
+          <div class="lunch-day">N o .  1 0</div>
+          <div class="lunch-name">おばんざいHACHI</div>
+          <div class="lunch-genre">手作りおばんざい / 温かみある和食</div>
+          <button class="btn-detail" onclick="toggleItem(this.closest('.lunch-card'))">詳細を見る</button>
+          <div class="lunch-detail-content">
+            <div class="lunch-detail-inner">
+              <div class="dest-text"><strong>手作りのおばんざい</strong>が並ぶ、温かみのある和食ランチが人気のお店。ほっこりしたい日に。</div>
+              <div class="detail-links">
+                <a href="https://tabelog.com/aichi/A2301/A230101/23063544/" target="_blank" rel="noopener" class="detail-link">🌐 食べログ</a>
+                <a href="https://www.google.com/maps/search/?api=1&query=おばんざいHACHI+名古屋" target="_blank" rel="noopener" class="detail-link">📍 Googleマップ</a>
+                <a href="https://www.instagram.com/obanzai_hachi/" target="_blank" rel="noopener" class="detail-link">📷 Instagram</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 11. その灯ぐらし -->
+      <div class="lunch-card">
+        <img class="lunch-image" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Dried_flowers_in_Greece.jpg/1280px-Dried_flowers_in_Greece.jpg" alt="ドライフラワーカフェ" loading="lazy" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNTAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM4YjZhOGIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNiYzhhYWIiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjUwMCIgZmlsbD0idXJsKCNnKSIvPjx0ZXh0IHg9IjQwMCIgeT0iMjQwIiBmb250LXNpemU9IjE2MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+8J+MuDwvdGV4dD48dGV4dCB4PSI0MDAiIHk9IjM3MCIgZm9udC1mYW1pbHk9InNlcmlmIiBmb250LXNpemU9IjMyIiBmb250LXdlaWdodD0iNjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZjRkNGU0IiBsZXR0ZXItc3BhY2luZz0iNCI+44OJ44Op44Kk44OV44Op44Ov44O844Kr44OV44KnPC90ZXh0Pjwvc3ZnPg==&quot;">
+        <div class="lunch-body">
+          <div class="lunch-day">N o .  1 1</div>
+          <div class="lunch-name">その灯ぐらし(本山店)</div>
+          <div class="lunch-genre">ドライフラワー / 隠れ家カフェ</div>
+          <button class="btn-detail" onclick="toggleItem(this.closest('.lunch-card'))">詳細を見る</button>
+          <div class="lunch-detail-content">
+            <div class="lunch-detail-inner">
+              <div class="dest-text">名古屋・本山にある、ドライフラワーショップ併設の<strong>隠れ家カフェ</strong>。ジブリの世界のような幻想的な空間で、お花に囲まれながらティータイムを。</div>
+              <div class="detail-links">
+                <a href="https://sonohigurashi.jp/" target="_blank" rel="noopener" class="detail-link">🌐 公式サイト</a>
+                <a href="https://www.google.com/maps/search/?api=1&query=その灯ぐらし+本山" target="_blank" rel="noopener" class="detail-link">📍 Googleマップ</a>
+                <a href="https://www.instagram.com/sonohigurashi_motoyama/" target="_blank" rel="noopener" class="detail-link">📷 Instagram</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== HOTEL (親戚宅) ===== -->
+  <section class="section" style="background: var(--bg-soft);" id="hotel">
+    <div class="section-header">
+      <div class="section-icon">🏠</div>
+      <div class="section-eyebrow">S T A Y</div>
+      <h2 class="section-title">宿泊先</h2>
+    </div>
+    <div class="hotel-card">
+      <div class="hotel-icon">🏡</div>
+      <div class="hotel-name">親戚宅(たかちゃん家)</div>
+      <div class="hotel-sub">─ 名古屋市中村区稲西町 ─</div>
+      <div class="hotel-meta">5/15(金)・5/16(土) ─ 2泊</div>
+    </div>
+  </section>
+
+  <!-- ===== RENTACAR ===== -->
+  <section class="section" style="background: var(--bg-card);" id="rentacar">
+    <div class="section-header">
+      <div class="section-icon">🚗</div>
+      <div class="section-eyebrow">R E N T A C A R</div>
+      <h2 class="section-title">レンタカー</h2>
+    </div>
+    <div class="rentacar-card">
+      <div class="rentacar-header">
+        <div class="rentacar-header-icon">🚗</div>
+        <div>
+          <div class="rentacar-name">セルフレンタカー(禁煙車)</div>
+          <div class="rentacar-num">予約番号 — Z 8 0 1 9 1</div>
+        </div>
+      </div>
+      <div class="rentacar-row">
+        <span class="rentacar-badge go">発</span>
+        <span><strong>2026/05/15(金) 11:00</strong> ─ 名古屋駅新幹線口</span>
+      </div>
+      <div class="rentacar-row">
+        <span class="rentacar-badge back">返</span>
+        <span><strong>2026/05/17(日) 16:30</strong> ─ 名古屋駅新幹線口</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CHECKLIST ===== -->
+  <section class="section checklist" id="checklist">
+    <div class="section-header">
+      <div class="section-icon">🎒</div>
+      <div class="section-eyebrow">C H E C K L I S T</div>
+      <h2 class="section-title">持ち物リスト</h2>
+      <div class="section-desc">タップでチェック・自動保存</div>
+    </div>
+    <div class="check-progress"><div class="check-progress-bar" id="check-bar"></div></div>
+    <div class="check-progress-text" id="check-text">0 / 0 完了</div>
+
+    <div class="check-category">
+      <div class="check-category-title">─ 必須アイテム ─</div>
+      <ul class="check-list" data-cat="必須">
+        <li class="check-item"><span class="check-box"></span><span class="check-label">ICカード(SuicaやPASMO)</span></li>
+        <li class="check-item"><span class="check-box"></span><span class="check-label">運転免許証(タイキ)</span></li>
+        <li class="check-item"><span class="check-box"></span><span class="check-label">レンタカー予約番号(Z80191)</span></li>
+        <li class="check-item"><span class="check-box"></span><span class="check-label">財布・現金</span></li>
+        <li class="check-item"><span class="check-box"></span><span class="check-label">クレジットカード</span></li>
+        <li class="check-item"><span class="check-box"></span><span class="check-label">スマホ・充電器・モバイルバッテリー</span></li>
+        <li class="check-item"><span class="check-box"></span><span class="check-label">健康保険証</span></li>
+      </ul>
+    </div>
+
+    <div class="check-category">
+      <div class="check-category-title">─ 衣類・身の回り ─</div>
+      <ul class="check-list" data-cat="衣類">
+        <li class="check-item"><span class="check-box"></span><span class="check-label">着替え(2泊分)</span></li>
+        <li class="check-item"><span class="check-box"></span><span class="check-label">下着・靴下</span></li>
+        <li class="check-item"><span class="check-box"></span><span class="check-label">羽織もの(朝晩冷える)</span></li>
+        <li class="check-item"><span class="check-box"></span><span class="check-label">パジャマ</span></li>
+        <li class="check-item"><span class="check-box"></span><span class="check-label">折りたたみ傘</span></li>
+        <li class="check-item"><span class="check-box"></span><span class="check-label">歩きやすい靴(犬山城は階段急)</span></li>
+      </ul>
+    </div>
+
+    <div class="check-category">
+      <div class="check-category-title">─ 衛生・洗面 ─</div>
+      <ul class="check-list" data-cat="衛生">
+        <li class="check-item"><span class="check-box"></span><span class="check-label">歯ブラシ・歯磨き粉</span></li>
+        <li class="check-item"><span class="check-box"></span><span class="check-label">スキンケア・化粧品</span></li>
+        <li class="check-item"><span class="check-box"></span><span class="check-label">タオル(念のため)</span></li>
+        <li class="check-item"><span class="check-box"></span><span class="check-label">ハンカチ・ティッシュ</span></li>
+        <li class="check-item"><span class="check-box"></span><span class="check-label">マスク</span></li>
+        <li class="check-item"><span class="check-box"></span><span class="check-label">常備薬</span></li>
+      </ul>
+    </div>
+
+    <div class="check-category">
+      <div class="check-category-title">─ あると便利 ─</div>
+      <ul class="check-list" data-cat="便利">
+        <li class="check-item"><span class="check-box"></span><span class="check-label">エコバッグ(お土産用)</span></li>
+        <li class="check-item"><span class="check-box"></span><span class="check-label">ウェットティッシュ</span></li>
+        <li class="check-item"><span class="check-box"></span><span class="check-label">日焼け止め</span></li>
+        <li class="check-item"><span class="check-box"></span><span class="check-label">カメラ</span></li>
+        <li class="check-item"><span class="check-box"></span><span class="check-label">親戚への手土産</span></li>
+        <li class="check-item"><span class="check-box"></span><span class="check-label">ビニール袋(濡れ物用)</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== RULES ===== -->
+  <section class="section rules" id="rules">
+    <div class="section-header">
+      <div class="section-icon">⚠️</div>
+      <div class="section-eyebrow">R U L E S</div>
+      <h2 class="section-title">旅のルール</h2>
+    </div>
+    <ol class="rule-list">
+      <li class="rule-item"><span class="rule-text"><strong>遅刻厳禁。</strong>新幹線は1分でも遅れたら乗れません。出発30分前には駅に到着しましょう。</span></li>
+      <li class="rule-item"><span class="rule-text"><strong>運転は安全第一。</strong>慣れない土地。スピード控えめで、無理な運転はしない。</span></li>
+      <li class="rule-item"><span class="rule-text"><strong>親戚宅では礼儀正しく。</strong>たかちゃん家族にきちんと挨拶。お土産も忘れずに。</span></li>
+      <li class="rule-item"><span class="rule-text"><strong>体調管理を最優先。</strong>無理に詰め込まず、疲れたら休む。水分補給はこまめに。</span></li>
+      <li class="rule-item"><span class="rule-text"><strong>貴重品は身につける。</strong>パスポートサイズの小さなショルダーバッグなどでまとめて管理。</span></li>
+      <li class="rule-item"><span class="rule-text"><strong>神社・寺院では静粛に。</strong>熱田神宮では参拝マナーを守って。</span></li>
+      <li class="rule-item"><span class="rule-text"><strong>記念写真は遠慮なく。</strong>でも、お互いの嫌な顔のときは消す約束。</span></li>
+      <li class="rule-item"><span class="rule-text"><strong>何より、楽しむこと!</strong>計画は計画、その場の流れで楽しむ柔軟さも大切に。</span></li>
+    </ol>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-mark">名 ・ 古 ・ 屋</div>
+    <div class="footer-text">タイキ &nbsp; & &nbsp; ちゃあちゃん</div>
+    <div class="footer-mini">2026.05.15 ─ 05.17 / Made with ✦</div>
+  </footer>
+
+</div>
+
+<script>
+// ============================================
+// アコーディオン
+// ============================================
+function toggleItem(el) {
+  el.classList.toggle('open');
+}
+
+// ============================================
+// カウントダウン
+// ============================================
+function updateCountdown() {
+  const target = new Date('2026-05-15T09:00:00+09:00');
+  const now = new Date();
+  const diff = target - now;
+  const numEl = document.getElementById('countdown-num');
+  const subEl = document.getElementById('countdown-sub');
+  
+  if (diff > 0) {
+    const days = Math.ceil(diff / (1000 * 60 * 60 * 24));
+    numEl.textContent = days;
+    subEl.textContent = '出発まで';
+  } else if (diff > -3 * 24 * 60 * 60 * 1000) {
+    numEl.textContent = '✦';
+    subEl.textContent = '旅の真っ最中';
+  } else {
+    numEl.textContent = '∞';
+    subEl.textContent = '思い出に';
+  }
+}
+updateCountdown();
+setInterval(updateCountdown, 60000);
+
+// ============================================
+// チェックリスト(LocalStorage保存)
+// ============================================
+const STORAGE_KEY = 'nagoya-trip-checklist-v1';
+const checkItems = document.querySelectorAll('.check-item');
+
+function loadChecks() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    checkItems.forEach((item, idx) => {
+      const label = item.querySelector('.check-label').textContent;
+      const key = `${idx}-${label}`;
+      if (saved[key]) item.classList.add('checked');
+    });
+  } catch(e) {}
+  updateProgress();
+}
+
+function saveChecks() {
+  const data = {};
+  checkItems.forEach((item, idx) => {
+    const label = item.querySelector('.check-label').textContent;
+    const key = `${idx}-${label}`;
+    data[key] = item.classList.contains('checked');
+  });
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch(e) {}
+}
+
+function updateProgress() {
+  const total = checkItems.length;
+  const done = document.querySelectorAll('.check-item.checked').length;
+  const pct = total > 0 ? (done / total * 100) : 0;
+  document.getElementById('check-bar').style.width = pct + '%';
+  document.getElementById('check-text').textContent = `${done} / ${total} 完了`;
+}
+
+checkItems.forEach(item => {
+  item.addEventListener('click', () => {
+    item.classList.toggle('checked');
+    saveChecks();
+    updateProgress();
+  });
+});
+
+loadChecks();
+
+// ============================================
+// PWA: Service Worker登録
+// ============================================
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(()=>{});
+  });
+}
+</script>
+</body>
+</html>
